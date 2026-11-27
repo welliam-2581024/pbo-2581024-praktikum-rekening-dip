@@ -9,6 +9,10 @@ public class BankSolid {
         BerBunga[] berbunga = { ani, citra, dewi };
         BisaDitarik[] bisaDitarik = { ani, citra, budi };
 
+        //BisaDitarik[] salah = { ani, dewi };
+        //pesan error :
+        //java: incompatible types: Tabungan cannot be converted to BisaDitarik
+
         Notifikasi notifikasi = new EmailNotifikasi();
 
         LaporanBank laporan = new LaporanBank();
