@@ -1,5 +1,4 @@
 public interface BisaDitarik {
-    Boolean tarik (int jumlah);
-
+    boolean tarik (int jumlah);
     String getNomor();
 }

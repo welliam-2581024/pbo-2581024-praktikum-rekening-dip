@@ -7,9 +7,12 @@ public class BankSolid {
 
         Rekening[] semua = { ani, citra, budi, dewi };
         BerBunga[] berbunga = { ani, citra, dewi };
+        BisaDitarik[] bisaDitarik = { ani, citra, budi };
+
+        Notifikasi notifikasi = new EmailNotifikasi();
 
         LaporanBank laporan = new LaporanBank();
-        ProsesAkhirBulan proses = new ProsesAkhirBulan();
+        ProsesAkhirBulan proses = new ProsesAkhirBulan(notifikasi);
 
         laporan.cetakDaftar("REKENING AWAL", semua);
         laporan.barisKosong();
@@ -17,7 +20,6 @@ public class BankSolid {
         laporan.cetakJudul("AKHIR BULAN");
         proses.potongBiayaAdmin(semua);
         proses.tambahBunga(berbunga);
-        BisaDitarik[] bisaDitarik = { ani, citra, budi };
         proses.autodebet(bisaDitarik, 50_000);
         laporan.barisKosong();
 
