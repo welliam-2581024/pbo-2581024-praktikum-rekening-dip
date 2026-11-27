@@ -14,8 +14,8 @@ public class ProsesAkhirBulan {
         }
     }
 
-    public void autodebet(Rekening[] semua, int jumlah) {
-        for (Rekening r : semua) {
+    public void autodebet(BisaDitarik[] daftar, int jumlah) {
+        for (BisaDitarik r : daftar) {
             boolean berhasil = r.tarik(jumlah);
             cetakBaris(r.getNomor(), "autodebet", berhasil ? Rekening.rupiah(jumlah) : "gagal");
         }

@@ -25,19 +25,16 @@ public abstract class Rekening {
         saldo += jumlah;
     }
 
-    // Kontrak tarik: true kalau berhasil, false kalau gagal, tidak pernah melempar exception.
-    public boolean tarik(int jumlah) {
+    /*public boolean tarik(int jumlah) {
         if (jumlah <= saldo) {
             saldo -= jumlah;
             return true;
         }
         return false;
-    }
+    }*/
 
-    // Janji: setiap jenis rekening wajib menyebut biaya admin bulanannya.
     public abstract int biayaAdminBulanan();
 
-    // Janji: setiap jenis rekening wajib menjelaskan dirinya (baris kedua laporan).
     public abstract String keterangan();
 
     public int potongBiayaAdmin() {
@@ -46,7 +43,6 @@ public abstract class Rekening {
         return biaya;
     }
 
-    // Pemformat angka: 1000000 -> "Rp1.000.000"
     public static String rupiah(int jumlah) {
         String digit = String.valueOf(Math.abs((long) jumlah));
         StringBuilder sb = new StringBuilder();

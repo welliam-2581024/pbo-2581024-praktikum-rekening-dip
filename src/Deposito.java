@@ -20,18 +20,10 @@ public class Deposito extends Rekening implements BerBunga {
         return bunga;
     }
 
-    // Versi salah (melanggar LSP): melempar exception, sehingga autodebet berhenti di tengah jalan.
-    //
-    //     throw new UnsupportedOperationException("Deposito tidak bisa ditarik");
-    //
-    // Hasil saat dijalankan:
-    // Exception in thread "main" java.lang.UnsupportedOperationException: Deposito tidak bisa ditarik
-    //
-    // Versi benar: patuhi kontrak Rekening.tarik (false kalau gagal, tidak pernah melempar exception).
-    @Override
+    /*@Override
     public boolean tarik(int jumlah) {
         return false;
-    }
+    }*/
 
     @Override
     public String keterangan() {

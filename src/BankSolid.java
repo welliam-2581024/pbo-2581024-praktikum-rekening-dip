@@ -17,7 +17,8 @@ public class BankSolid {
         laporan.cetakJudul("AKHIR BULAN");
         proses.potongBiayaAdmin(semua);
         proses.tambahBunga(berbunga);
-        proses.autodebet(semua, 50_000);
+        BisaDitarik[] bisaDitarik = { ani, citra, budi };
+        proses.autodebet(bisaDitarik, 50_000);
         laporan.barisKosong();
 
         laporan.cetakDaftar("REKENING AKHIR", semua);

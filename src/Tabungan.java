@@ -1,6 +1,6 @@
 import java.util.Locale;
 
-public class Tabungan extends Rekening implements BerBunga {
+public class Tabungan extends Rekening implements BerBunga, BisaDitarik {
     private double bungaPersen;
 
     public Tabungan(String nomor, String pemilik, int saldo, double bungaPersen) {
@@ -18,6 +18,15 @@ public class Tabungan extends Rekening implements BerBunga {
         int bunga = (int) Math.round(saldo * bungaPersen / 100);
         saldo += bunga;
         return bunga;
+    }
+
+    @Override
+    public boolean tarik(int jumlah) {
+        if (jumlah <= saldo) {
+            saldo -= jumlah;
+            return true;
+        }
+        return false;
     }
 
     @Override
