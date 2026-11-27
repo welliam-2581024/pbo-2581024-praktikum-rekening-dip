@@ -13,6 +13,9 @@ public class BankSolid {
         //pesan error :
         //java: incompatible types: Tabungan cannot be converted to BisaDitarik
 
+        // Ketentuan 7: untuk mengganti Email menjadi SMS hanya 1 baris yang diubah,
+        // yaitu new EmailNotifikasi() menjadi new SmsNotifikasi().
+        // ProsesAkhirBulan tidak diubah sama sekali.
         Notifikasi notifikasi = new EmailNotifikasi();
 
         LaporanBank laporan = new LaporanBank();
